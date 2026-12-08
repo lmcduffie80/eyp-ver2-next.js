@@ -523,7 +523,7 @@ export default function SmartFileViewer() {
         </div>
 
         <p className="text-center text-xs text-gray-400 mt-6">
-          Externally Yours Productions, LLC · (229) 326-5408 · lee@externallyyyoursproductions.com
+          Externally Yours Productions, LLC · (229) 326-5408 · lee@externallyyoursproductions.com
         </p>
       </div>
     </div>

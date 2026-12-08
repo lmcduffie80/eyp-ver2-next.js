@@ -3,6 +3,7 @@ import { randomBytes, createHash } from 'crypto';
 import { requireAdmin } from '@/lib/smartFiles/requireAdmin';
 import { createShareToken, listShareTokens, appendAuditEvent, getFileById } from '@/lib/smartFiles/repo';
 import { Resend } from 'resend';
+import { NOTIFICATION_FROM, NOTIFICATION_REPLY_TO } from '@/lib/dj-notifications/email';
 
 export const dynamic = 'force-dynamic';
 
@@ -52,13 +53,14 @@ export async function POST(request: NextRequest, { params }: Params) {
 
     await createShareToken({ fileId, tokenHash, recipientEmail, expiresAt });
 
-    const baseUrl = process.env.NEXT_PUBLIC_BASE_URL ?? 'https://externallyyyoursproductions.com';
+    const baseUrl = process.env.NEXT_PUBLIC_BASE_URL ?? 'https://www.externallyyoursproductions.com';
     const shareUrl = `${baseUrl}/s/${rawToken}`;
 
     // Send email via Resend
     try {
       await getResend().emails.send({
-        from: process.env.RESEND_FROM_EMAIL ?? 'lee@externallyyyoursproductions.com',
+        from: process.env.RESEND_FROM_EMAIL ?? NOTIFICATION_FROM,
+        replyTo: NOTIFICATION_REPLY_TO,
         to: recipientEmail,
         subject: `Your Smart File from Externally Yours Productions: ${file.title}`,
         html: `

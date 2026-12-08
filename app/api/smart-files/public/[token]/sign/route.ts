@@ -10,6 +10,7 @@ import {
   updateFile,
 } from '@/lib/smartFiles/repo';
 import { Resend } from 'resend';
+import { ADMIN_NOTIFY_TO, NOTIFICATION_FROM, NOTIFICATION_REPLY_TO } from '@/lib/dj-notifications/email';
 
 export const dynamic = 'force-dynamic';
 
@@ -82,9 +83,10 @@ export async function POST(request: NextRequest, { params }: Params) {
 
     // Notify admin of client signature
     try {
-      const adminEmail = process.env.ADMIN_NOTIFY_EMAIL ?? 'lee@externallyyyoursproductions.com';
+      const adminEmail = process.env.ADMIN_NOTIFY_EMAIL ?? ADMIN_NOTIFY_TO;
       await getResend().emails.send({
-        from: process.env.RESEND_FROM_EMAIL ?? 'lee@externallyyyoursproductions.com',
+        from: process.env.RESEND_FROM_EMAIL ?? NOTIFICATION_FROM,
+        replyTo: NOTIFICATION_REPLY_TO,
         to: adminEmail,
         subject: `Client Signed: ${signerName ?? shareToken.recipientEmail}`,
         html: `<p>The client <strong>${signerName ?? shareToken.recipientEmail}</strong> has signed the contract (File ID: ${fileId}).</p>

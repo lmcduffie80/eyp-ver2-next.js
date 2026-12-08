@@ -45,7 +45,7 @@ export async function POST(request: NextRequest, { params }: Params) {
       return NextResponse.json({ success: false, error: 'No pending payment found' }, { status: 400 });
     }
 
-    const baseUrl = process.env.NEXT_PUBLIC_BASE_URL ?? 'https://externallyyyoursproductions.com';
+    const baseUrl = process.env.NEXT_PUBLIC_BASE_URL ?? 'https://www.externallyyoursproductions.com';
 
     type StripeCreateParams = NonNullable<Parameters<typeof stripe.checkout.sessions.create>[0]>;
     type StripeLineItem = NonNullable<StripeCreateParams['line_items']>[number];

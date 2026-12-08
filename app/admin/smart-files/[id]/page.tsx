@@ -73,7 +73,7 @@ export default function SmartFileDetailPage() {
 
   // Provider signature
   const [providerTypedName, setProviderTypedName] = useState('Lee McDuffie');
-  const [providerEmail, setProviderEmail] = useState('lee@externallyyyoursproductions.com');
+  const [providerEmail, setProviderEmail] = useState('lee@externallyyoursproductions.com');
   const [signingProvider, setSigningProvider] = useState(false);
 
   const fetchFile = useCallback(async () => {

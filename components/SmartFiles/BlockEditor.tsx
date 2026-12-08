@@ -28,9 +28,9 @@ function getDefaultContent(blockType: SfBlockType): Record<string, unknown> {
     company_header: {
       companyName: 'Externally Yours Productions, LLC',
       phone: '(229) 326-5408',
-      email: 'lee@externallyyyoursproductions.com',
+      email: 'lee@externallyyoursproductions.com',
       address: '181 Cedar Ridge Rd, Tifton, GA 31794',
-      website: 'www.externallyyyoursproductions.com',
+      website: 'www.externallyyoursproductions.com',
       align: 'center',
     },
     invoice_line: { description: '', quantity: 1, unitPrice: 0 },

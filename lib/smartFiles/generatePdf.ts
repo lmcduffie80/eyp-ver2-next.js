@@ -217,7 +217,7 @@ function ContractPDF({ file }: { file: SmartFileDetail }) {
       // Footer
       React.createElement(View, { style: styles.footer, fixed: true },
         React.createElement(Text, {},
-          'Externally Yours Productions, LLC · 181 Cedar Ridge Rd, Tifton, GA 31794 · (229) 326-5408 · lee@externallyyyoursproductions.com'
+          'Externally Yours Productions, LLC · 181 Cedar Ridge Rd, Tifton, GA 31794 · (229) 326-5408 · lee@externallyyoursproductions.com'
         )
       )
     )
